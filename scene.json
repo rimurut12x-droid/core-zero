@@ -1,0 +1,69 @@
+{
+  "ecs7": true,
+  "runtimeVersion": "7",
+  "display": {
+    "title": "CORE//ZERO - Final Boss",
+    "description": "A 5-minute final boss fight: charge sparks, strike the reactor core through its rotating shield, survive shockwaves, lasers and a collapsing floor.",
+    "navmapThumbnail": "images/scene-thumbnail.png",
+    "favicon": "favicon_asset"
+  },
+  "owner": "",
+  "contact": {
+    "name": "rimurut12x-droid",
+    "email": ""
+  },
+  "main": "bin/index.js",
+  "tags": [
+    "game",
+    "boss",
+    "jam",
+    "gameover2026"
+  ],
+  "scene": {
+    "parcels": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ],
+    "base": "0,0"
+  },
+  "spawnPoints": [
+    {
+      "name": "arena",
+      "default": true,
+      "position": {
+        "x": [
+          15,
+          17
+        ],
+        "y": [
+          10.6,
+          10.6
+        ],
+        "z": [
+          6,
+          8
+        ]
+      },
+      "cameraTarget": {
+        "x": 16,
+        "y": 13,
+        "z": 16
+      }
+    }
+  ],
+  "featureToggles": {
+    "voiceChat": "disabled",
+    "portableExperiences": "disabled"
+  },
+  "worldConfiguration": {
+    "name": "TODO.dcl.eth",
+    "skyboxConfig": {
+      "fixedTime": 0
+    },
+    "miniMapConfig": {
+      "visible": true
+    }
+  }
+}
