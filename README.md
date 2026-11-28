@@ -18,7 +18,7 @@ The station's reactor woke up and sealed the ring. You are the last engineer sta
 
 If your hull hits zero you retry from the start of the current phase. The clock keeps running, so a clean run gets the best time.
 
-**Controls:** WASD to move, Space to jump, mouse click to strike.
+**Controls:** WASD to move, Space to jump, mouse click to strike. On the menu screens, E works as well as clicking the button.
 
 ## Run locally
 
