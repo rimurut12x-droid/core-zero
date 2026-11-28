@@ -46,6 +46,7 @@ The deploying wallet signs in the browser.
 - `src/ui.tsx`: HUD, intro, defeat and victory screens
 - `src/sfx.ts`: sound cues
 - `tools/gen_sounds.py`: synthesizes every sound in `sounds/` from code
+- `tools/gen_cover.py`: renders the scene thumbnail and cover art from code
 
 ## Credits
 

@@ -104,7 +104,7 @@ function Panel(props: { children?: ReactEcs.JSX.Element[] | ReactEcs.JSX.Element
 }
 
 const Intro = () => (
-  <Panel height={430}>
+  <Panel height={460}>
     <Label value="GAME OVER // FINAL BOSS" fontSize={14} color={DIM} />
     <Label value="CORE//ZERO" fontSize={44} color={CYAN} uiTransform={{ height: 60 }} />
     <Label
@@ -122,21 +122,23 @@ const Intro = () => (
     <Label value="WASD move  |  SPACE jump  |  Mouse click strike" fontSize={13} color={DIM} />
     <UiEntity uiTransform={{ height: 14 }} />
     <Button value="START THE FIGHT" variant="primary" fontSize={20} uiTransform={{ width: 260, height: 52 }} onMouseDown={() => startFight()} />
+    <Label value="or press E" fontSize={13} color={DIM} />
   </Panel>
 )
 
 const Defeat = () => (
-  <Panel height={270}>
+  <Panel height={300}>
     <Label value="SYSTEM FAILURE" fontSize={40} color={RED} uiTransform={{ height: 60 }} />
     <Label value={`The core held. You reached phase ${game.phase}.`} fontSize={16} color={WHITE} />
     <Label value={`Clock keeps running: ${formatTime(game.elapsed)}`} fontSize={14} color={DIM} />
     <UiEntity uiTransform={{ height: 20 }} />
     <Button value={`RETRY PHASE ${game.phase}`} variant="primary" fontSize={20} uiTransform={{ width: 260, height: 52 }} onMouseDown={() => retryPhase()} />
+    <Label value="or press E" fontSize={13} color={DIM} />
   </Panel>
 )
 
 const Victory = () => (
-  <Panel height={320}>
+  <Panel height={350}>
     <Label value="CORE//ZERO OFFLINE" fontSize={38} color={CYAN} uiTransform={{ height: 60 }} />
     <Label value="The station is dark and quiet. You made it." fontSize={16} color={WHITE} />
     <UiEntity uiTransform={{ height: 10 }} />
@@ -144,5 +146,6 @@ const Victory = () => (
     <Label value={`Retries ${game.retries}   |   Best ${formatTime(game.bestTime)}`} fontSize={14} color={DIM} />
     <UiEntity uiTransform={{ height: 20 }} />
     <Button value="FIGHT AGAIN" variant="primary" fontSize={20} uiTransform={{ width: 260, height: 52 }} onMouseDown={() => playAgain()} />
+    <Label value="or press E" fontSize={13} color={DIM} />
   </Panel>
 )

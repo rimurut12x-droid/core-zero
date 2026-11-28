@@ -6,6 +6,8 @@ import {
   engine,
   Entity,
   InputAction,
+  inputSystem,
+  PointerEventType,
   Material,
   MaterialTransparencyMode,
   MeshCollider,
@@ -13,7 +15,9 @@ import {
   pointerEventsSystem,
   TextShape,
   Transform,
-  Tween
+  Tween,
+  TweenLoop,
+  TweenSequence
 } from '@dcl/sdk/ecs'
 import { Color3, Color4, Quaternion, Vector3 } from '@dcl/sdk/math'
 import { movePlayerTo } from '~system/RestrictedActions'
@@ -225,6 +229,7 @@ function buildPads() {
       1.2,
       EasingFunction.EF_EASESINE
     )
+    TweenSequence.create(ring, { sequence: [], loop: TweenLoop.TL_YOYO })
     const pad: Pad = { e, ring, pos, active: true }
     paintPad(pad)
     pads.push(pad)
@@ -354,13 +359,13 @@ function explodeBoss() {
   Tween.setScale(core, Vector3.create(2.6, 2.6, 2.6), Vector3.create(0.01, 0.01, 0.01), 1.8, EasingFunction.EF_EASEINBACK)
   for (const s of shieldSegs) {
     const p = Transform.get(s).position
-    Tween.setMove(s, p, Vector3.create(p.x * 5, p.y + 6 + Math.random() * 6, p.z * 5), 2.2, EasingFunction.EF_EASEOUTQUAD)
+    Tween.setMove(s, p, Vector3.create(p.x * 3.5, p.y + 5 + Math.random() * 5, p.z * 3.5), 2.2, EasingFunction.EF_EASEOUTQUAD)
   }
   for (let k = 0; k < 26; k++) {
     const d = Vector3.normalize(Vector3.create(Math.random() - 0.5, Math.random() * 0.8 - 0.2, Math.random() - 0.5))
     const s = box(CORE_POS, Vector3.create(0.35, 0.35, 0.35))
     glow(s, k % 2 ? PHASE_COLORS[3] : Color3.White(), 4)
-    Tween.setMove(s, CORE_POS, Vector3.add(CORE_POS, Vector3.scale(d, 9 + Math.random() * 8)), 2.5, EasingFunction.EF_EASEOUTEXPO)
+    Tween.setMove(s, CORE_POS, Vector3.add(CORE_POS, Vector3.scale(d, 6 + Math.random() * 5)), 2.5, EasingFunction.EF_EASEOUTEXPO)
     shards.push(s)
   }
   TextShape.getMutable(nameplate).text = 'CORE//ZERO\nOFFLINE'
@@ -573,6 +578,7 @@ function bossSystem(dt: number) {
   }
 }
 
+let fallCooldown = 0
 let lastSparkReady = false
 function padSystem(dt: number) {
   if (game.mode !== 'fight' && game.mode !== 'transition') return
@@ -695,7 +701,9 @@ function hazardSystem(dt: number) {
   }
 
   // Falling into the void
-  if (p && p.y < ARENA_Y - 2.5) {
+  if (fallCooldown > 0) fallCooldown -= dt
+  if (p && p.y < ARENA_Y - 2.5 && fallCooldown <= 0) {
+    fallCooldown = 1.5
     if (game.mode === 'fight' || game.mode === 'transition') {
       hurt(1, true)
       showHint('The void bites. Back to a pad.')
@@ -703,6 +711,13 @@ function hazardSystem(dt: number) {
     if (game.mode !== 'defeat') teleport(nearestActivePad(p))
     else teleport(SPAWN)
   }
+}
+
+function menuKeySystem() {
+  if (!inputSystem.isTriggered(InputAction.IA_PRIMARY, PointerEventType.PET_DOWN)) return
+  if (game.mode === 'intro') startFight()
+  else if (game.mode === 'defeat') retryPhase()
+  else if (game.mode === 'victory') playAgain()
 }
 
 function clockSystem(dt: number) {
@@ -723,5 +738,6 @@ export function setupGame() {
   engine.addSystem(padSystem)
   engine.addSystem(attackSystem)
   engine.addSystem(hazardSystem)
+  engine.addSystem(menuKeySystem)
   game.bossHp = BOSS_MAX_HP
 }
