@@ -58,7 +58,7 @@
     "portableExperiences": "disabled"
   },
   "worldConfiguration": {
-    "name": "TODO.dcl.eth",
+    "name": "rgl42.dcl.eth",
     "skyboxConfig": {
       "fixedTime": 0
     },
